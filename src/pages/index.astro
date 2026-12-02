@@ -2,11 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SadariStory from "../components/SadariStory.astro";
 import SkillIcon from "../components/SkillIcon.astro";
+import CaseStudy from "../components/CaseStudy.astro";
+import { workCases, sadariCases } from "../data/caseStudies";
 import { sadariStories } from "../data/sadariStories";
 
 const careers = [
   {
-    company: "블루웨이브컨설팅",
+    company: "블루웨이브플러스",
     period: "2024.09 ~ 2026.09",
     projects: [
       {
@@ -17,7 +19,7 @@ const careers = [
           "예약 알림 BizTalk 공통 모듈과 고객·관리자 호출부, 발송 결과 동기화 스케줄러 구현",
           "결제·취소 전표를 EAI로 전송하고 미결제 예약 취소와 취소전표 처리를 자동화",
           "멤버십 상품·기간·사용 이력·가입 및 매출 통계를 구현하고 판매 상태 기준을 하나로 통합",
-          "변경 이력을 보존하는 게시판 데이터 구조와 GA4 dataLayer 기반 사용자 행동 추적 구현",
+          "콘텐츠 버전 관리 구조 개선과 Oracle PL/SQL 재귀 함수 기반 공통코드·메뉴 경로 조회 구현",
           "직접 작성한 통합 테스트 300건 이상에서 담당 기능 결함 0건 확인"
         ]
       },
@@ -34,7 +36,7 @@ const careers = [
   },
   {
     company: "유원시스템즈",
-    period: "2023.05 ~ 2023.11",
+    period: "2023.05 ~ 2023.10",
     projects: [
       {
         name: "삼구아이앤씨 ERP · e-SEP",
@@ -52,27 +54,9 @@ const careers = [
 
 const metrics = [
   { value: "0건", label: "300 건 이상의 통합 테스트 항목에서 담당 기능 결함 0건", textValue: false },
-  { value: "27,000명", label: "ERP 서비스 사용자", textValue: false },
+  { value: "27,000명", label: "ERP를 사용하는 조직 규모", textValue: false },
   { value: "테이블 설계", label: "ERP 업무 테이블 · 버전 관리 설계", textValue: true },
   { value: "19 → 2", label: "Sadari SQL 실행 횟수", textValue: false }
-];
-
-const strengths = [
-  {
-    number: "01",
-    title: "업무의 흐름을 이해합니다",
-    body: "요구사항을 기능 하나로만 보지 않습니다. 업무가 시작되는 배경과 데이터·상태가 다음 단계로 이어지는 과정을 이해한 뒤 구현합니다."
-  },
-  {
-    number: "02",
-    title: "질문을 두려워하지 않습니다",
-    body: "기획서의 상태와 예외가 맞지 않으면 실제 사례를 만들어 기획자와 확인합니다. 이 과정에서 구현 전에 여러 모순을 발견했습니다."
-  },
-  {
-    number: "03",
-    title: "데이터 구조를 설계할 수 있습니다",
-    body: "두 회사 모두 다른 개발자에게는 맡기지 않던 테이블 설계를 담당했습니다. 지금은 실행계획을 읽고 SQL 성능을 측정하는 공부도 이어가고 있습니다."
-  }
 ];
 
 const skillGroups = [
@@ -106,15 +90,15 @@ const skillGroups = [
 
 <BaseLayout
   title="Suenghyeon Kang · Java Backend Developer"
-  description="예약·결제·알림·전표와 ERP 업무 흐름을 데이터 모델과 트랜잭션으로 구현하는 Java 백엔드 개발자 포트폴리오"
+  description="호텔 객실 예약, 결제 결과 후속 처리, 알림 연동과 ERP 데이터 설계 경험을 담은 강승현의 Java 백엔드 포트폴리오"
 >
   <section class="hero section-shell">
     <div class="hero-copy">
       <p class="hero-name">강승현 <span>Suenghyeon Kang</span></p>
-      <h1>서비스의 흐름을 이해하고<br /><em>안정적인 운영까지 고려하는</em><br />Java 백엔드 개발자입니다</h1>
+      <h1>호텔 예약과 ERP를 개발한<br /><em>Java 백엔드 개발자</em><br />강승현입니다</h1>
       <p class="hero-description">
         Java와 Spring을 중심으로 호텔 예약·알림·전표 연동과<br class="desktop-only" />
-        27,000명 규모 ERP의 업무 기능을 구현해 왔습니다.
+        약 27,000명 규모 조직의 ERP 업무 기능을 개발했습니다.
       </p>
       <ul class="hero-specialties" aria-label="핵심 역량">
         <li>Java · Spring</li>
@@ -122,8 +106,8 @@ const skillGroups = [
         <li>외부 시스템 연동 · 운영</li>
       </ul>
       <div class="hero-actions">
-        <a class="button button-primary" href="#sadari">대표 프로젝트 보기</a>
-        <a class="button button-secondary" href="https://docs.google.com/document/d/1xb9e4Y8-E4G5XRPo0c14EXn6K85v2oLBpG6-iMTDQ3w/edit?tab=t.0" target="_blank" rel="noreferrer">이력서 보기</a>
+        <a class="button button-primary" href="#content-version">문제 해결 사례 보기</a>
+        <a class="button button-secondary" href="https://docs.google.com/document/d/1o8tK6UvDWZOEUbt1ZNeMZPuiHFVyzAizjksPL1dYYY0/edit" target="_blank" rel="noreferrer">이력서 보기</a>
         <a class="hero-text-link" href="https://github.com/hwaiplay" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </div>
@@ -150,6 +134,109 @@ const skillGroups = [
     </div>
   </section>
 
+  <section id="experience" class="section-shell section-block">
+    <header class="section-heading experience-heading">
+      <div>
+        <h2>Experience</h2>
+        <p>담당 업무와 함께, 기존 구조를 검토하고 바꾼 두 가지 사례를 정리했습니다.</p>
+      </div>
+    </header>
+
+    <div class="career-list">
+      {careers.map((career) => (
+        <article class="career-card">
+          <header class="career-header">
+            <div>
+              <h3>{career.company}</h3>
+              {career.company === "블루웨이브플러스" && <span class="company-note">구 블루웨이브컨설팅</span>}
+              <p class="career-period">{career.period}</p>
+            </div>
+          </header>
+          <div class="project-list">
+            {career.projects.map((project) => (
+              <Fragment>
+              <section class="project-row">
+                <div class="project-title">
+                  <p>{project.period}</p>
+                  <h4>{project.name}</h4>
+                </div>
+                <div class="project-body">
+                  <ul>
+                    {project.points.map((point) => <li>{point}</li>)}
+                  </ul>
+                </div>
+              </section>
+              {project.name === "신라호텔 웹사이트 전면 개편" && (
+                <div class="work-case-list">{workCases.map((study) => <CaseStudy study={study} />)}</div>
+              )}
+              </Fragment>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="sadari" class="project-feature">
+    <div class="section-shell">
+      <article class="sadari-feature">
+        <div class="sadari-copy">
+          <p class="eyebrow"><span></span> Selected Side Project</p>
+          <div class="feature-labels">
+            <span>TEAM LEAD</span><span>BACKEND · DB · INFRA</span><span>DEPLOYED</span>
+          </div>
+          <h2>Sadari <small>독서 기록·모임 서비스</small></h2>
+          <p class="feature-lead">
+            사용자 서비스와 관리자 시스템을 분리하고 63개 테이블을 설계했습니다.
+            <br/>
+            인증과 데이터 정합성, 동시성, 파일 보안, 배포까지 개발 과정에서 예상되는 문제를 직접 다뤘습니다.
+          </p>
+        </div>
+        <div class="sadari-facts">
+          <div class="feature-results">
+            <div><strong>19 → 2</strong><span>SQL 실행 횟수</span></div>
+            <div><strong>51.3% 감소</strong><span>개발 환경 100 VU · 평균 응답시간</span></div>
+            <div><strong>63 Tables</strong><span>서비스 데이터 모델</span></div>
+          </div>
+          <ul class="feature-highlights">
+            <li>JWT sid와 Redis Lua 기반 기기별 세션·토큰 회전</li>
+            <li>DB Outbox를 이용한 관리자 회원 상태 동기화와 재처리</li>
+            <li>Redis 요청 제한·공용 캐시로 외부 도서 API 쿼터 보호</li>
+            <li>행 잠금과 예약 좌석 계산으로 독서 모임 정원 초과 방지</li>
+            <li>이미지 시그니처·해상도 검증과 재인코딩 후 S3 저장</li>
+            <li>Aho-Corasick 비속어 탐지</li>
+            <li>별도 관리자 서비스에서 운영 설정·권한·스케줄러 로그 관리</li>
+            <li>Docker·GitHub Actions·GHCR·EC2 배포 자동화</li>
+          </ul>
+          <div class="feature-actions">
+            <a class="button button-inverse" href="#reading-query">문제 해결 사례 보기</a>
+            <a class="text-link light-link" href="https://sadaribooks.com" target="_blank" rel="noreferrer">서비스 열기 ↗</a>
+            <a class="text-link light-link" href="https://github.com/hwaiplay/sadari" target="_blank" rel="noreferrer">사용자 GitHub</a>
+            <a class="text-link light-link" href="https://github.com/hwaiplay/sadari-admin" target="_blank" rel="noreferrer">관리자 GitHub</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sadari-cases" class="section-shell section-block selected-cases">
+    <header class="section-heading"><div><h2>Case Studies</h2><p>조회 성능, 서버 간 상태 반영, 캐시 갱신을 어떻게 처리했는지 정리했습니다.</p></div></header>
+    <div class="study-list">{sadariCases.map((study) => <CaseStudy study={study} />)}</div>
+  </section>
+
+  <section class="section-shell supporting-section">
+    <section class="system-overview">
+      <h2>Architecture</h2>
+      <figure class="architecture-frame">
+        <img src="/assets/sadari-architecture.svg" alt="Sadari 사용자 API, 관리자 서비스, MySQL, Redis, S3와 배포 구성" width="2000" height="1400" loading="lazy" />
+        <figcaption>사용자 서비스와 관리자 서비스를 나누고, MySQL·Redis·Private S3와 GitHub Actions 기반 EC2 배포를 연결했습니다.</figcaption>
+      </figure>
+    </section>
+    <header class="section-heading"><div><h2>Features</h2><p>구현한 기능과 실제 서비스 화면입니다.</p></div></header>
+  </section>
+
+  {sadariStories.map((story, index) => <SadariStory story={story} position={index} />)}
+
   <section id="skills" class="section-shell section-block skills-section">
     <header class="section-heading">
       <div>
@@ -174,137 +261,7 @@ const skillGroups = [
     </div>
   </section>
 
-  <section id="experience" class="section-shell section-block">
-    <header class="section-heading experience-heading">
-      <div>
-        <h2>Experience</h2>
-        <p>기획서를 그대로 구현하기보다, 상태와 데이터가 끝까지 맞는지 확인했습니다.</p>
-      </div>
-    </header>
-
-    <div class="career-list">
-      {careers.map((career) => (
-        <article class="career-card">
-          <header class="career-header">
-            <div>
-              <h3>{career.company}</h3>
-              <p class="career-period">{career.period}</p>
-            </div>
-          </header>
-          <div class="project-list">
-            {career.projects.map((project) => (
-              <section class="project-row">
-                <div class="project-title">
-                  <p>{project.period}</p>
-                  <h4>{project.name}</h4>
-                </div>
-                <div class="project-body">
-                  <ul>
-                    {project.points.map((point) => <li>{point}</li>)}
-                  </ul>
-                </div>
-              </section>
-            ))}
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section id="about" class="section-shell section-block work-style-section">
-    <header class="section-heading">
-      <div>
-        <h2>How I Work</h2>
-      </div>
-    </header>
-    <div class="strength-grid">
-      {strengths.map((strength) => (
-        <article class="strength-card">
-          <span>{strength.number}</span>
-          <h3>{strength.title}</h3>
-          <p>{strength.body}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section id="sadari" class="project-feature">
-    <div class="section-shell">
-      <article class="sadari-feature">
-        <div class="sadari-copy">
-          <p class="eyebrow"><span></span> Selected Side Project</p>
-          <div class="feature-labels">
-            <span>TEAM LEAD</span><span>BACKEND · DB · INFRA</span><span>DEPLOYED</span>
-          </div>
-          <h2>Sadari <small>독서 기록·모임 서비스</small></h2>
-          <p class="feature-lead">
-            사용자 서비스와 관리자 시스템을 분리하고 63개 테이블을 설계했습니다.
-            <br/>
-            인증과 데이터 정합성, 동시성, 파일 보안, 배포까지 운영하면서 생길 문제를 직접 다뤘습니다.
-          </p>
-        </div>
-        <div class="sadari-facts">
-          <div class="feature-results">
-            <div><strong>19 → 2</strong><span>SQL 실행 횟수</span></div>
-            <div><strong>228 → 108ms</strong><span>평균 API 응답 시간</span></div>
-            <div><strong>63 Tables</strong><span>서비스 데이터 모델</span></div>
-          </div>
-          <ul class="feature-highlights">
-            <li>JWT sid와 Redis Lua 기반 기기별 세션·토큰 회전</li>
-            <li>DB Outbox를 이용한 관리자 회원 상태 동기화와 재처리</li>
-            <li>Redis 요청 제한·공용 캐시로 외부 도서 API 쿼터 보호</li>
-            <li>행 잠금과 예약 좌석 계산으로 독서 모임 정원 초과 방지</li>
-            <li>이미지 시그니처·해상도 검증과 재인코딩 후 S3 저장</li>
-            <li>Aho-Corasick 비속어 탐지</li>
-            <li>별도 관리자 서비스에서 운영 설정·권한·스케줄러 로그 관리</li>
-            <li>Docker·GitHub Actions·GHCR·EC2 배포 자동화</li>
-          </ul>
-          <div class="feature-actions">
-            <a class="button button-inverse" href="#sadari-cases">기술 사례 보기</a>
-            <a class="text-link light-link" href="https://sadaribooks.com" target="_blank" rel="noreferrer">서비스 열기 ↗</a>
-            <a class="text-link light-link" href="https://github.com/hwaiplay/sadari" target="_blank" rel="noreferrer">GitHub ↗</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="sadari-cases" class="case-overview">
-    <div class="section-shell">
-      <header class="section-heading">
-        <div>
-          <h2>Architecture</h2>
-        </div>
-      </header>
-      <div class="architecture-frame">
-        <img src="/assets/sadari-architecture.svg" alt="Sadari 사용자와 관리자 서비스 전체 아키텍처" width="2000" height="1400" loading="lazy" />
-      </div>
-      <div class="architecture-notes">
-        <article><span>01</span><h3>사용자 서비스</h3><p>도서·독후감·목표·소셜·독서 모임과 인증 수명주기 처리</p></article>
-        <article><span>02</span><h3>관리자 서비스</h3><p>공통코드·알림 템플릿·권한·스케줄러와 콘텐츠 버전 관리</p></article>
-        <article><span>03</span><h3>운영 인프라</h3><p>MySQL·Redis·Private S3와 GitHub Actions 기반 EC2 배포</p></article>
-      </div>
-    </div>
-  </section>
-
-  {sadariStories.map((story, index) => <SadariStory story={story} position={index} />)}
-
-  <section class="data-proof">
-    <div class="section-shell data-grid">
-      <div class="data-copy">
-        <p class="eyebrow"><span></span> Measured Result</p>
-        <h2>성능 측정</h2>
-        <p>독서 목표 310건이 있는 개발 DB에서 별도 인증 세션을 가진 가상 사용자 100명으로 개선 전·후를 각각 10회 준비한 뒤 100회씩 교차 호출했습니다. 응답 본문의 크기와 해시도 동일하게 확인했습니다.</p>
-      </div>
-      <div class="performance-card">
-        <header><span>100 VU API Average</span><strong>51.33% 감소</strong></header>
-        <div class="bar-row before"><div><span>개선 전</span><strong>22.177s</strong></div><i></i></div>
-        <div class="bar-row after"><div><span>개선 후</span><strong>10.794s</strong></div><i></i></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="profile-band">
+  <section id="about" class="profile-band">
     <div class="section-shell profile-grid profile-grid-compact">
       <header class="section-heading">
         <div>

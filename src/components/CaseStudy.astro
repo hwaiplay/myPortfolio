@@ -1,0 +1,55 @@
+---
+import type { CaseStudy } from "../data/caseStudies";
+interface Props { study: CaseStudy }
+const { study } = Astro.props;
+---
+
+<article id={study.id} class="study-card" aria-labelledby={`${study.id}-title`}>
+  <header class="study-header">
+    <p class="study-context">{study.context}</p>
+    <h3 id={`${study.id}-title`}>{study.title}</h3>
+    <p>{study.lead}</p>
+  </header>
+
+  <figure class="study-diagram">
+    <figcaption>{study.diagram.caption}</figcaption>
+    {study.diagram.lanes.map((lane) => (
+      <div class="flow-lane">
+        <strong class="flow-label">{lane.label}</strong>
+        <ol class="flow-steps">
+          {lane.steps.map((step) => (
+            <li><strong>{step.title}</strong><span>{step.text}</span></li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <p class="diagram-note">{study.diagram.note}</p>
+  </figure>
+
+  <dl class="study-narrative">
+    <div><dt>문제</dt><dd>{study.problem}</dd></div>
+    <div><dt>해결</dt><dd>{study.solution}</dd></div>
+    <div><dt>결과</dt><dd>{study.result}</dd></div>
+  </dl>
+
+  {study.performance && (
+    <section class="study-measurement" aria-label="독서 요약 성능 비교">
+      <div class="measurement-heading"><h4>부하 검증</h4><span>개발 환경 · 100 VU</span></div>
+      <div class="measurement-table-wrap">
+        <table>
+          <caption>개선 전후 API 응답시간</caption>
+          <thead><tr><th scope="col">지표</th><th scope="col">개선 전</th><th scope="col">개선 후</th><th scope="col">감소율</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">평균</th><td>22.18초</td><td>10.79초</td><td>51.3%</td></tr>
+            <tr><th scope="row">P95</th><td>33.60초</td><td>17.00초</td><td>49.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>독서 목표 310건의 개발 DB에서 별도 인증 세션을 가진 가상 사용자로 비교했습니다. 단계별 개선 전후 서버를 각각 10회 준비한 뒤 100회씩 호출했고, 응답 크기·해시와 오류 여부를 확인했습니다.</p>
+      <p>별도 교차 호출 측정에서는 평균 228.04ms → 107.76ms를 확인했습니다. 위 부하테스트와는 다른 조건입니다. 100 VU에서는 개선 후에도 P95가 약 17초여서, 운영 환경의 응답시간과 처리량은 추가 검증이 필요합니다.</p>
+    </section>
+  )}
+
+  <aside class="study-consideration"><strong>설계에서 고려한 점</strong><p>{study.consideration}</p></aside>
+  {study.evidence && <nav class="study-evidence" aria-label={`${study.title} 근거 자료`}>{study.evidence.map((item) => <a href={item.href} target="_blank" rel="noreferrer">{item.label}</a>)}</nav>}
+</article>
